@@ -3,111 +3,308 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>¡Invitación Especial! - Kimetsu no Yaiba</title>
+    <title>Invitación Especial · Kimetsu no Yaiba</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
     <style>
+        :root {
+            --bg-deep: #0b0f17;
+            --bg-navy: #121a29;
+            --gold-light: #f3dca2;
+            --gold-main: #c89d4c;
+            --gold-dark: #8c6623;
+            --crimson: #8f1d21;
+            --crimson-bright: #b8252a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             margin: 0;
-            padding: 20px;
+            padding: 28px 18px;
             min-height: 100vh;
-            background: radial-gradient(circle at center, #1a2639 0%, #090d16 100%);
+            background-color: var(--bg-deep);
+            /* Patrón geométrico japonés sutil (Asanoha) + iluminación cálida ambiental */
+            background-image: 
+                radial-gradient(circle at 50% 35%, rgba(200, 157, 76, 0.14) 0%, transparent 65%),
+                radial-gradient(circle at 50% 100%, rgba(143, 29, 33, 0.18) 0%, transparent 55%),
+                repeating-linear-gradient(60deg, rgba(255, 255, 255, 0.018) 0px, rgba(255, 255, 255, 0.018) 1px, transparent 1px, transparent 28px),
+                repeating-linear-gradient(-60deg, rgba(255, 255, 255, 0.018) 0px, rgba(255, 255, 255, 0.018) 1px, transparent 1px, transparent 28px);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            font-family: system-ui, -apple-system, sans-serif;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #f4efe6;
             overflow-x: hidden;
-            color: #fff;
         }
-        .card-container {
-            max-width: 600px;
-            width: 100%;
-            border-radius: 16px;
-            box-shadow: 0 0 35px rgba(255, 215, 0, 0.35);
-            overflow: hidden;
-            animation: fadeInScale 1.2s ease-out;
+
+        /* Cabecera temática discreta */
+        .header-tag {
+            font-family: 'Cinzel', serif;
+            font-size: 12px;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            opacity: 0;
+            animation: fadeDown 0.9s ease forwards;
             z-index: 2;
         }
-        img {
+
+        .header-tag::before,
+        .header-tag::after {
+            content: "";
+            width: 24px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-main), transparent);
+        }
+
+        /* Marco artesanal para la entrada */
+        .ticket-stage {
+            perspective: 1000px;
+            max-width: 640px;
+            width: 100%;
+            z-index: 2;
+            opacity: 0;
+            animation: revealCard 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+        }
+
+        .ticket-frame {
+            position: relative;
+            padding: 8px;
+            border-radius: 14px;
+            background: linear-gradient(145deg, rgba(200, 157, 76, 0.35), rgba(140, 102, 35, 0.1));
+            box-shadow: 
+                0 25px 50px -12px rgba(0, 0, 0, 0.85),
+                0 0 30px rgba(200, 157, 76, 0.15);
+            transition: transform 0.15s ease-out;
+            transform-style: preserve-3d;
+        }
+
+        /* Esquinas ornamentales */
+        .ticket-frame::before {
+            content: "";
+            position: absolute;
+            inset: 3px;
+            border: 1px solid rgba(243, 220, 162, 0.35);
+            border-radius: 11px;
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .ticket-inner {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #1a0c0c;
+        }
+
+        .ticket-inner img {
             width: 100%;
             height: auto;
             display: block;
         }
-        .buttons-group {
+
+        /* Reflejo dinámico al mover */
+        .glare {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 244, 214, 0.22), transparent 60%);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            mix-blend-mode: overlay;
+        }
+
+        /* Zona de botones */
+        .actions {
+            margin-top: 26px;
             display: flex;
             flex-wrap: wrap;
             gap: 14px;
             justify-content: center;
-            margin-top: 25px;
+            width: 100%;
+            max-width: 640px;
             z-index: 2;
+            opacity: 0;
+            animation: fadeUp 0.9s ease 0.45s forwards;
         }
+
         .btn {
-            padding: 14px 26px;
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 13px 24px;
+            border-radius: 8px;
             text-decoration: none;
-            font-weight: bold;
-            border-radius: 50px;
-            transition: transform 0.2s;
-            text-align: center;
-            font-size: 15px;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            transition: all 0.25s ease;
+            cursor: pointer;
         }
-        .btn-gold {
-            background: linear-gradient(135deg, #d4af37, #f3e5ab, #aa8c2c);
-            color: #1a1100;
-            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+
+        .btn svg {
+            width: 17px;
+            height: 17px;
+            flex-shrink: 0;
         }
-        .btn-red {
-            background: linear-gradient(135deg, #c92a2a, #e03131, #9b1c1c);
-            color: #ffffff;
-            box-shadow: 0 4px 15px rgba(201, 42, 42, 0.45);
+
+        .btn-trailer {
+            background: linear-gradient(180deg, var(--crimson-bright) 0%, var(--crimson) 100%);
+            color: #fff8eb;
+            border: 1px solid rgba(243, 220, 162, 0.4);
+            box-shadow: 0 8px 20px rgba(143, 29, 33, 0.45);
         }
+
+        .btn-trailer:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(184, 37, 42, 0.6);
+            border-color: var(--gold-light);
+        }
+
+        .btn-save {
+            background: rgba(18, 26, 41, 0.85);
+            color: var(--gold-light);
+            border: 1px solid var(--gold-main);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(6px);
+        }
+
+        .btn-save:hover {
+            background: rgba(200, 157, 76, 0.15);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(200, 157, 76, 0.2);
+        }
+
         .btn:active {
-            transform: scale(0.96);
+            transform: scale(0.97);
         }
-        @keyframes fadeInScale {
-            0% { opacity: 0; transform: scale(0.92); }
-            100% { opacity: 1; transform: scale(1); }
+
+        /* Nota al pie */
+        .footer-note {
+            margin-top: 24px;
+            font-size: 12px;
+            color: rgba(244, 239, 230, 0.45);
+            text-align: center;
+            letter-spacing: 0.05em;
+            z-index: 2;
+            opacity: 0;
+            animation: fadeUp 0.9s ease 0.65s forwards;
         }
-        .snowflake {
+
+        /* Partículas de nieve suaves (sin emojis) */
+        .snow-dot {
             position: fixed;
-            top: -10px;
-            color: white;
-            user-select: none;
+            top: -12px;
+            background: radial-gradient(circle, rgba(255, 250, 240, 0.9) 0%, rgba(255, 250, 240, 0) 70%);
+            border-radius: 50%;
             pointer-events: none;
-            animation: fall linear infinite;
             z-index: 1;
+            animation: snowfall linear infinite;
         }
-        @keyframes fall {
-            to { transform: translateY(105vh); }
+
+        @keyframes snowfall {
+            0% { transform: translateY(-10px) translateX(0); }
+            50% { transform: translateY(50vh) translateX(15px); }
+            100% { transform: translateY(105vh) translateX(-10px); }
+        }
+
+        @keyframes revealCard {
+            0% { opacity: 0; transform: translateY(18px) scale(0.96); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes fadeDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 480px) {
+            .btn { width: 100%; }
+            .header-tag { font-size: 11px; letter-spacing: 0.2em; }
         }
     </style>
 </head>
 <body>
 
-    <div class="card-container">
-        <img src="invitacion.jpeg" alt="Invitación Kimetsu no Yaiba">
+    <div class="header-tag">Edición Especial · Navidad</div>
+
+    <div class="ticket-stage">
+        <div class="ticket-frame" id="card">
+            <div class="ticket-inner">
+                <img src="invitacion.jpeg" alt="Invitación Especial al Cine - Kimetsu no Yaiba">
+                <div class="glare" id="glare"></div>
+            </div>
+        </div>
     </div>
 
-    <div class="buttons-group">
-        <!-- Sustituye el enlace de href por el vídeo exacto de YouTube que prefieras -->
-        <a href="https://www.youtube.com/watch?v=SKQWT0As7oc" target="_blank" rel="noopener noreferrer" class="btn btn-red">
-            🎬 Ver tráiler oficial
+    <div class="actions">
+        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="btn btn-trailer">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            Ver tráiler oficial
         </a>
 
-        <a href="invitacion.png" download="Entrada_Kimetsu_No_Yaiba.png" class="btn btn-gold">
-            🎟️ Guardar entrada
+        <a href="invitacion.png" download="Entrada_Kimetsu_No_Yaiba.png" class="btn btn-save">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Guardar entrada
         </a>
     </div>
+
+    <div class="footer-note">Válido por una sesión de cine · Felices Fiestas</div>
 
     <script>
-        for (let i = 0; i < 35; i++) {
-            let snow = document.createElement('div');
-            snow.className = 'snowflake';
-            snow.innerHTML = '❄';
-            snow.style.left = Math.random() * 100 + 'vw';
-            snow.style.animationDuration = (Math.random() * 3 + 4) + 's';
-            snow.style.opacity = Math.random() * 0.7 + 0.3;
-            snow.style.fontSize = (Math.random() * 10 + 10) + 'px';
-            document.body.appendChild(snow);
+        // Nieve orgánica suave con distintos tamaños y desenfoques
+        const snowCount = 40;
+        for (let i = 0; i < snowCount; i++) {
+            const dot = document.createElement('div');
+            dot.className = 'snow-dot';
+            const size = Math.random() * 5 + 2;
+            dot.style.width = size + 'px';
+            dot.style.height = size + 'px';
+            dot.style.left = Math.random() * 100 + 'vw';
+            dot.style.opacity = Math.random() * 0.6 + 0.2;
+            dot.style.animationDuration = (Math.random() * 6 + 6) + 's';
+            dot.style.animationDelay = '-' + (Math.random() * 10) + 's';
+            if (size > 5) dot.style.filter = 'blur(1px)';
+            document.body.appendChild(dot);
         }
-    </script>
-</body>
-</html>
+
+        // Efecto sutil de inclinación 3D y brillo metálico al interactuar
+        const card = document.getElementById('card');
+        const glare = document.getElementById('glare');
+
+        function handleMove(x, y) {
+            const rect = card.getBoundingClientRect();
+            const relX = (x - rect.left) / rect.width;
+            const relY = (y - rect.top) / rect.height;
+            const rotateY = (relX - 0.5) * 10;
+            const rotateX = (0.5 - relY) * 10;
+            card.style.transform = rotateX(${rotateX}deg) rotateY(${rotateY}deg);
+            glare.style.opacity = '1';
+            glare.style.background = radial-gradient(circle at ${relX * 100}% ${relY * 100}%, rgba(255, 244, 214, 0.28), transparent 60%);
+        }
+        function resetCard() {
+            card.style.transform = 'rotateX(0deg) rotateY(0deg)';
+            glare.style.opacity = '0';
+        }
+        card.addEventListener('mousemove', (e) => handleMove(e.clientX, e.clientY));
+        card.addEventListener('mouseleave', resetCard);
+        card.addEventListener('touchmove', (e) => {
+        if (e.touches.length > 0) handleMove(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: true });
+        card.addEventListener('touchend', resetCard);
