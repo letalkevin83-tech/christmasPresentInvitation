@@ -3,14 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Invitación Especial · Kimetsu no Yaiba</title>
+    <title>¡Tienes un regalo! · Kimetsu no Yaiba</title>
     <link rel="preconnect" href="https://googleapis.com">
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
         :root {
             --bg-deep: #0b0f17;
-            --bg-navy: #121a29;
             --gold-light: #f3dca2;
             --gold-main: #c89d4c;
             --gold-dark: #8c6623;
@@ -20,14 +19,14 @@
 
         * {
             box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
             margin: 0;
-            padding: 28px 18px;
+            padding: 24px 16px;
             min-height: 100vh;
             background-color: var(--bg-deep);
-            /* Patrón geométrico japonés sutil (Asanoha) + iluminación cálida ambiental */
             background-image: 
                 radial-gradient(circle at 50% 35%, rgba(200, 157, 76, 0.14) 0%, transparent 65%),
                 radial-gradient(circle at 50% 100%, rgba(143, 29, 33, 0.18) 0%, transparent 55%),
@@ -40,55 +39,50 @@
             font-family: 'Plus Jakarta Sans', sans-serif;
             color: #f4efe6;
             overflow-x: hidden;
+            user-select: none;
         }
 
-        /* Cabecera temática discreta */
         .header-tag {
             font-family: 'Cinzel', serif;
             font-size: 12px;
-            letter-spacing: 0.28em;
+            letter-spacing: 0.26em;
             text-transform: uppercase;
             color: var(--gold-light);
-            margin-bottom: 18px;
+            margin-bottom: 16px;
             display: flex;
             align-items: center;
             gap: 12px;
-            opacity: 0;
-            animation: fadeDown 0.9s ease forwards;
             z-index: 2;
+            text-align: center;
         }
 
         .header-tag::before,
         .header-tag::after {
             content: "";
-            width: 24px;
+            width: 22px;
             height: 1px;
             background: linear-gradient(90deg, transparent, var(--gold-main), transparent);
         }
 
-        /* Marco artesanal para la entrada */
         .ticket-stage {
             perspective: 1000px;
             max-width: 640px;
             width: 100%;
             z-index: 2;
-            opacity: 0;
-            animation: revealCard 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
         }
 
         .ticket-frame {
             position: relative;
             padding: 8px;
             border-radius: 14px;
-            background: linear-gradient(145deg, rgba(200, 157, 76, 0.35), rgba(140, 102, 35, 0.1));
+            background: linear-gradient(145deg, rgba(200, 157, 76, 0.4), rgba(140, 102, 35, 0.12));
             box-shadow: 
                 0 25px 50px -12px rgba(0, 0, 0, 0.85),
-                0 0 30px rgba(200, 157, 76, 0.15);
+                0 0 30px rgba(200, 157, 76, 0.18);
             transition: transform 0.15s ease-out;
             transform-style: preserve-3d;
         }
 
-        /* Esquinas ornamentales */
         .ticket-frame::before {
             content: "";
             position: absolute;
@@ -96,7 +90,7 @@
             border: 1px solid rgba(243, 220, 162, 0.35);
             border-radius: 11px;
             pointer-events: none;
-            z-index: 3;
+            z-index: 5;
         }
 
         .ticket-inner {
@@ -112,20 +106,42 @@
             display: block;
         }
 
-        /* Reflejo dinámico al mover */
+        /* Capa de rasca y gana (Papel de regalo) */
+        #scratch-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 4;
+            cursor: grab;
+            touch-action: none; /* Evita que la pantalla haga scroll al rascar */
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        #scratch-canvas:active {
+            cursor: grabbing;
+        }
+
+        #scratch-canvas.revealed {
+            opacity: 0;
+            transform: scale(1.04);
+            pointer-events: none;
+        }
+
         .glare {
             position: absolute;
             inset: 0;
-            background: radial-gradient(circle at 50% 50%, rgba(255, 244, 214, 0.22), transparent 60%);
+            background: radial-gradient(circle at 50% 50%, rgba(255, 244, 214, 0.25), transparent 60%);
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.3s ease;
             mix-blend-mode: overlay;
+            z-index: 3;
         }
 
-        /* Zona de botones */
+        /* Botones ocultos hasta abrir el regalo */
         .actions {
-            margin-top: 26px;
+            margin-top: 24px;
             display: flex;
             flex-wrap: wrap;
             gap: 14px;
@@ -134,11 +150,18 @@
             max-width: 640px;
             z-index: 2;
             opacity: 0;
-            animation: fadeUp 0.9s ease 0.45s forwards;
+            transform: translateY(12px);
+            pointer-events: none;
+            transition: opacity 0.7s ease 0.2s, transform 0.7s ease 0.2s;
+        }
+
+        .actions.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
         }
 
         .btn {
-            position: relative;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -150,7 +173,6 @@
             font-weight: 600;
             letter-spacing: 0.04em;
             transition: all 0.25s ease;
-            cursor: pointer;
         }
 
         .btn svg {
@@ -168,7 +190,6 @@
 
         .btn-trailer:hover {
             transform: translateY(-2px);
-            box-shadow: 0 12px 24px rgba(184, 37, 42, 0.6);
             border-color: var(--gold-light);
         }
 
@@ -177,32 +198,24 @@
             color: var(--gold-light);
             border: 1px solid var(--gold-main);
             box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
-            backdrop-filter: blur(6px);
         }
 
         .btn-save:hover {
             background: rgba(200, 157, 76, 0.15);
             transform: translateY(-2px);
-            box-shadow: 0 10px 24px rgba(200, 157, 76, 0.2);
         }
 
-        .btn:active {
-            transform: scale(0.97);
-        }
-
-        /* Nota al pie */
-        .footer-note {
-            margin-top: 24px;
-            font-size: 12px;
-            color: rgba(244, 239, 230, 0.45);
+        .hint-text {
+            margin-top: 18px;
+            font-size: 13px;
+            color: var(--gold-light);
             text-align: center;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.04em;
             z-index: 2;
-            opacity: 0;
-            animation: fadeUp 0.9s ease 0.65s forwards;
+            opacity: 0.85;
+            transition: opacity 0.4s ease;
         }
 
-        /* Partículas de nieve suaves (sin emojis) */
         .snow-dot {
             position: fixed;
             top: -12px;
@@ -219,41 +232,29 @@
             100% { transform: translateY(105vh) translateX(-10px); }
         }
 
-        @keyframes revealCard {
-            0% { opacity: 0; transform: translateY(18px) scale(0.96); }
-            100% { opacity: 1; transform: translateY(0) scale(1); }
-        }
-
-        @keyframes fadeDown {
-            from { opacity: 0; transform: translateY(-10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
         @media (max-width: 480px) {
             .btn { width: 100%; }
-            .header-tag { font-size: 11px; letter-spacing: 0.2em; }
+            .header-tag { font-size: 11px; letter-spacing: 0.18em; }
         }
     </style>
 </head>
 <body>
 
-    <div class="header-tag">Edición Especial · Navidad</div>
+    <div class="header-tag" id="top-title">Un regalo especial para ti</div>
 
     <div class="ticket-stage">
         <div class="ticket-frame" id="card">
             <div class="ticket-inner">
-                <img src="invitacion.jpeg" alt="Invitación Especial al Cine - Kimetsu no Yaiba">
+                <img src="invitacion.png" id="invite-img" alt="Invitación Especial al Cine - Kimetsu no Yaiba">
                 <div class="glare" id="glare"></div>
+                <canvas id="scratch-canvas"></canvas>
             </div>
         </div>
     </div>
 
-    <div class="actions">
+    <div class="hint-text" id="hint">✨ Desliza el dedo sobre el paquete para abrirlo</div>
+
+    <div class="actions" id="actions">
         <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="btn btn-trailer">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
             Ver tráiler oficial
@@ -265,12 +266,9 @@
         </a>
     </div>
 
-    <div class="footer-note">Válido por una sesión de cine · Felices Fiestas</div>
-
     <script>
-        // Nieve orgánica suave con distintos tamaños y desenfoques
-        const snowCount = 40;
-        for (let i = 0; i < snowCount; i++) {
+        // 1. Nieve suave
+        for (let i = 0; i < 40; i++) {
             const dot = document.createElement('div');
             dot.className = 'snow-dot';
             const size = Math.random() * 5 + 2;
@@ -284,27 +282,163 @@
             document.body.appendChild(dot);
         }
 
-        // Efecto sutil de inclinación 3D y brillo metálico al interactuar
-        const card = document.getElementById('card');
-        const glare = document.getElementById('glare');
+        // 2. Sistema de Rasca y Gana (Papel de Regalo)
+        const canvas = document.getElementById('scratch-canvas');
+        const ctx = canvas.getContext('2d');
+        const img = document.getElementById('invite-img');
+        const actions = document.getElementById('actions');
+        const hint = document.getElementById('hint');
+        const topTitle = document.getElementById('top-title');
+        let isDrawing = false;
+        let isRevealed = false;
+        let lastPoint = null;
 
-        function handleMove(x, y) {
-            const rect = card.getBoundingClientRect();
-            const relX = (x - rect.left) / rect.width;
-            const relY = (y - rect.top) / rect.height;
-            const rotateY = (relX - 0.5) * 10;
-            const rotateX = (0.5 - relY) * 10;
-            card.style.transform = rotateX(${rotateX}deg) rotateY(${rotateY}deg);
-            glare.style.opacity = '1';
-            glare.style.background = radial-gradient(circle at ${relX * 100}% ${relY * 100}%, rgba(255, 244, 214, 0.28), transparent 60%);
-        }
-        function resetCard() {
-            card.style.transform = 'rotateX(0deg) rotateY(0deg)';
-            glare.style.opacity = '0';
-        }
-        card.addEventListener('mousemove', (e) => handleMove(e.clientX, e.clientY));
-        card.addEventListener('mouseleave', resetCard);
-        card.addEventListener('touchmove', (e) => {
-        if (e.touches.length > 0) handleMove(e.touches[0].clientX, e.touches[0].clientY);
-        }, { passive: true });
-        card.addEventListener('touchend', resetCard);
+        function drawGiftWrap() {
+            const w = canvas.width = canvas.offsetWidth * 2;
+const h = canvas.height = canvas.offsetHeight * 2;
+ctx.scale(2, 2);
+const cw = canvas.offsetWidth;
+const ch = canvas.offsetHeight;
+// Fondo papel carmesí profundo
+const bgGrad = ctx.createLinearGradient(0, 0, cw, ch);
+bgGrad.addColorStop(0, '#7a161a');
+bgGrad.addColorStop(0.5, '#9e1f24');
+bgGrad.addColorStop(1, '#631013');
+ctx.fillStyle = bgGrad;
+ctx.fillRect(0, 0, cw, ch);
+// Patrón sutil de estrellas/destellos dorados en el papel
+ctx.fillStyle = 'rgba(243, 220, 162, 0.12)';
+for (let x = 18; x < cw; x += 36) {
+for (let y = 18; y < ch; y += 36) {
+ctx.beginPath();
+ctx.arc(x + (y % 72 === 0 ? 18 : 0), y, 1.5, 0, Math.PI * 2);
+ctx.fill();
+}
+}
+// Cinta dorada vertical y horizontal
+const ribbonW = Math.max(36, cw * 0.08);
+const goldGradV = ctx.createLinearGradient(cw/2 - ribbonW/2, 0, cw/2 + ribbonW/2, 0);
+goldGradV.addColorStop(0, '#9c7328');
+goldGradV.addColorStop(0.3, '#f5df9e');
+goldGradV.addColorStop(0.5, '#d4af37');
+goldGradV.addColorStop(0.8, '#f5df9e');
+goldGradV.addColorStop(1, '#8a621d');
+ctx.fillStyle = goldGradV;
+ctx.fillRect(cw/2 - ribbonW/2, 0, ribbonW, ch);
+const goldGradH = ctx.createLinearGradient(0, ch/2 - ribbonW/2, 0, ch/2 + ribbonW/2);
+goldGradH.addColorStop(0, '#9c7328');
+goldGradH.addColorStop(0.3, '#f5df9e');
+goldGradH.addColorStop(0.5, '#d4af37');
+goldGradH.addColorStop(0.8, '#f5df9e');
+goldGradH.addColorStop(1, '#8a621d');
+ctx.fillStyle = goldGradH;
+ctx.fillRect(0, ch/2 - ribbonW/2, cw, ribbonW);
+// Sello / Etiqueta central
+const badgeR = Math.min(cw, ch) * 0.22;
+ctx.save();
+ctx.shadowColor = 'rgba(0,0,0,0.5)';
+ctx.shadowBlur = 15;
+ctx.beginPath();
+ctx.arc(cw/2, ch/2, badgeR, 0, Math.PI * 2);
+ctx.fillStyle = '#141b29';
+ctx.fill();
+ctx.restore();
+ctx.lineWidth = 2.5;
+ctx.strokeStyle = '#f3dca2';
+ctx.beginPath();
+ctx.arc(cw/2, ch/2, badgeR - 4, 0, Math.PI * 2);
+ctx.stroke();
+// Texto en el sello central
+ctx.fillStyle = '#f3dca2';
+ctx.textAlign = 'center';
+ctx.textBaseline = 'middle';
+ctx.font = bold ${Math.max(13, badgeR * 0.24)}px "Cinzel", serif;
+ctx.fillText('RASCA AQUÍ', cw/2, ch/2 - badgeR * 0.14);
+ctx.font = ${Math.max(10, badgeR * 0.17)}px "Plus Jakarta Sans", sans-serif;
+ctx.fillStyle = 'rgba(243, 220, 162, 0.8)';
+ctx.fillText('para abrir', cw/2, ch/2 + badgeR * 0.2);
+// Configurar modo borrado
+ctx.globalCompositeOperation = 'destination-out';
+}
+// Esperar a que la imagen cargue para que el canvas tenga el tamaño exacto
+if (img.complete) {
+drawGiftWrap();
+} else {
+img.onload = drawGiftWrap;
+}
+function getPos(e) {
+const rect = canvas.getBoundingClientRect();
+const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+return {
+x: clientX - rect.left,
+y: clientY - rect.top
+};
+}
+function scratch(pos) {
+if (isRevealed) return;
+const brushSize = Math.max(28, canvas.offsetWidth * 0.08);
+ctx.lineWidth = brushSize;
+ctx.lineCap = 'round';
+ctx.lineJoin = 'round';
+ctx.beginPath();
+if (lastPoint) {
+ctx.moveTo(lastPoint.x, lastPoint.y);
+ctx.lineTo(pos.x, pos.y);
+} else {
+ctx.arc(pos.x, pos.y, brushSize / 2, 0, Math.PI * 2);
+}
+ctx.stroke();
+lastPoint = pos;
+}
+function checkRevealProgress() {
+if (isRevealed) return;
+const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+const pixels = imageData.data;
+let transparentPixels = 0;
+// Muestreamos cada 32 píxeles para que vaya súper fluido en móvil
+for (let i = 3; i < pixels.length; i += 128) {
+if (pixels[i] === 0) transparentPixels++;
+}
+const totalSampled = pixels.length / 128;
+if (transparentPixels / totalSampled > 0.42) {
+revealAll();
+}
+}
+function revealAll() {
+isRevealed = true;
+canvas.classList.add('revealed');
+actions.classList.add('visible');
+hint.textContent = 'Felices Fiestas · Válido por una sesión de cine';
+topTitle.textContent = 'Edición Especial · Navidad';
+}
+canvas.addEventListener('mousedown', (e) => { isDrawing = true; lastPoint = getPos(e); scratch(lastPoint); });
+window.addEventListener('mouseup', () => { if (isDrawing) { isDrawing = false; lastPoint = null; checkRevealProgress(); } });
+canvas.addEventListener('mousemove', (e) => { if (isDrawing) scratch(getPos(e)); });
+canvas.addEventListener('touchstart', (e) => { isDrawing = true; lastPoint = getPos(e); scratch(lastPoint); }, { passive: true });
+canvas.addEventListener('touchend', () => { if (isDrawing) { isDrawing = false; lastPoint = null; checkRevealProgress(); } });
+canvas.addEventListener('touchmove', (e) => { if (isDrawing) scratch(getPos(e)); }, { passive: true });
+// 3. Efecto 3D metálico (se activa una vez abierto el regalo)
+const card = document.getElementById('card');
+const glare = document.getElementById('glare');
+function handleTilt(x, y) {
+if (!isRevealed) return;
+const rect = card.getBoundingClientRect();
+const relX = (x - rect.left) / rect.width;
+const relY = (y - rect.top) / rect.height;
+const rotateY = (relX - 0.5) * 10;
+const rotateX = (0.5 - relY) * 10;
+card.style.transform = rotateX(${rotateX}deg) rotateY(${rotateY}deg);
+glare.style.opacity = '1';
+glare.style.background = radial-gradient(circle at ${relX * 100}% ${relY * 100}%, rgba(255, 244, 214, 0.28), transparent 60%);
+}
+function resetTilt() {
+card.style.transform = 'rotateX(0deg) rotateY(0deg)';
+glare.style.opacity = '0';
+}
+card.addEventListener('mousemove', (e) => handleTilt(e.clientX, e.clientY));
+card.addEventListener('mouseleave', resetTilt);
+card.addEventListener('touchmove', (e) => {
+if (isRevealed && e.touches.length > 0) handleTilt(e.touches[0].clientX, e.touches[0].clientY);
+}, { passive: true });
+card.addEventListener('touchend', resetTilt);
