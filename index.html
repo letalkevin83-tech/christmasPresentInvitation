@@ -450,17 +450,19 @@ if (isDrawing) scratch(getPos(e));
 // 3. Efecto 3D metálico al inclinar (una vez abierto el regalo)
 const card = document.getElementById('card');
 const glare = document.getElementById('glare');
-function handleTilt(x, y) {
-if (!isRevealed) return;
-const rect = card.getBoundingClientRect();
-const relX = (x - rect.left) / rect.width;
-const relY = (y - rect.top) / rect.height;
-const rotateY = (relX - 0.5) * 10;
-const rotateX = (0.5 - relY) * 10;
-card.style.transform = rotateX(${rotateX}deg) rotateY(${rotateY}deg);
-glare.style.opacity = '1';
-glare.style.background = radial-gradient(circle at ${relX * 100}% ${relY * 100}%, rgba(255, 244, 214, 0.28), transparent 60%);
-}
+        function handleTilt(x, y) {
+            if (!isRevealed) return;
+            const rect = card.getBoundingClientRect();
+            const relX = (x - rect.left) / rect.width;
+            const relY = (y - rect.top) / rect.height;
+            const rotateY = (relX - 0.5) * 10;
+            const rotateX = (0.5 - relY) * 10;
+
+            card.style.transform = 'rotateX(' + rotateX + 'deg) rotateY(' + rotateY + 'deg)';
+            glare.style.opacity = '1';
+            glare.style.background = 'radial-gradient(circle at ' + (relX * 100) + '% ' + (relY * 100) + '%, rgba(255, 244, 214, 0.28), transparent 60%)';
+        }
+
 function resetTilt() {
 card.style.transform = 'rotateX(0deg) rotateY(0deg)';
 glare.style.opacity = '0';
