@@ -355,11 +355,11 @@ ctx.stroke();
 ctx.fillStyle = '#f3dca2';
 ctx.textAlign = 'center';
 ctx.textBaseline = 'middle';
-ctx.font = bold ${Math.max(13, badgeR * 0.23)}px "Cinzel", serif;
-ctx.fillText('RASCA AQUÍ', cw / 2, ch / 2 - badgeR * 0.14);
-ctx.font = ${Math.max(11, badgeR * 0.17)}px "Plus Jakarta Sans", sans-serif;
+ctx.font = 'bold ' + Math.max(13, r * 0.23) + 'px "Cinzel", serif';
+ctx.fillText('RASCA AQUÍ', cw/2, ch/2 - r * 0.14);
+ctx.font = Math.max(11, r * 0.17) + 'px "Plus Jakarta Sans", sans-serif';
 ctx.fillStyle = 'rgba(243, 220, 162, 0.85)';
-ctx.fillText('para abrir tu regalo', cw / 2, ch / 2 + badgeR * 0.2);
+ctx.fillText('para abrir tu regalo', cw/2, ch/2 + r * 0.2);
 // Activar modo borrado al deslizar
 ctx.globalCompositeOperation = 'destination-out';
 }
