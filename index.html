@@ -467,9 +467,8 @@ glare.style.opacity = '0';
 }
 card.addEventListener('mousemove', (e) => handleTilt(e.clientX, e.clientY));
 card.addEventListener('mouseleave', resetTilt);
-card.addEventListener('touchmove', (e) => {
-if (isRevealed && e.touches.length > 0) {
-handleTilt(e.touches[0].clientX, e.touches[0].clientY);
-}
-}, { passive: true });
+card.addEventListener('touchmove', (e) => { if (isRevealed && e.touches.length) tilt(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
 card.addEventListener('touchend', resetTilt);
+    </script>
+</body>
+</html>
