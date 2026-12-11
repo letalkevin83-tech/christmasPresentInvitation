@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Invitación Especial! - Kimetsu no Yaiba</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            background: radial-gradient(circle at center, #1a2639 0%, #090d16 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: system-ui, -apple-system, sans-serif;
+            overflow-x: hidden;
+            color: #fff;
+        }
+        .card-container {
+            max-width: 600px;
+            width: 100%;
+            border-radius: 16px;
+            box-shadow: 0 0 35px rgba(255, 215, 0, 0.35);
+            overflow: hidden;
+            animation: fadeInScale 1.2s ease-out;
+            z-index: 2;
+        }
+        img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .buttons-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: center;
+            margin-top: 25px;
+            z-index: 2;
+        }
+        .btn {
+            padding: 14px 26px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 50px;
+            transition: transform 0.2s;
+            text-align: center;
+            font-size: 15px;
+        }
+        .btn-gold {
+            background: linear-gradient(135deg, #d4af37, #f3e5ab, #aa8c2c);
+            color: #1a1100;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+        }
+        .btn-red {
+            background: linear-gradient(135deg, #c92a2a, #e03131, #9b1c1c);
+            color: #ffffff;
+            box-shadow: 0 4px 15px rgba(201, 42, 42, 0.45);
+        }
+        .btn:active {
+            transform: scale(0.96);
+        }
+        @keyframes fadeInScale {
+            0% { opacity: 0; transform: scale(0.92); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: white;
+            user-select: none;
+            pointer-events: none;
+            animation: fall linear infinite;
+            z-index: 1;
+        }
+        @keyframes fall {
+            to { transform: translateY(105vh); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-container">
+        <img src="invitacion.png" alt="Invitación Kimetsu no Yaiba">
+    </div>
+
+    <div class="buttons-group">
+        <!-- Sustituye el enlace de href por el vídeo exacto de YouTube que prefieras -->
+        <a href="https://www.youtube.com/watch?v=SKQWT0As7oc" target="_blank" rel="noopener noreferrer" class="btn btn-red">
+            🎬 Ver tráiler oficial
+        </a>
+
+        <a href="invitacion.png" download="Entrada_Kimetsu_No_Yaiba.png" class="btn btn-gold">
+            🎟️ Guardar entrada
+        </a>
+    </div>
+
+    <script>
+        for (let i = 0; i < 35; i++) {
+            let snow = document.createElement('div');
+            snow.className = 'snowflake';
+            snow.innerHTML = '❄';
+            snow.style.left = Math.random() * 100 + 'vw';
+            snow.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            snow.style.opacity = Math.random() * 0.7 + 0.3;
+            snow.style.fontSize = (Math.random() * 10 + 10) + 'px';
+            document.body.appendChild(snow);
+        }
+    </script>
+</body>
+</html>
