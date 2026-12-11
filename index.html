@@ -337,31 +337,31 @@ goldGradH.addColorStop(1, '#8a621d');
 ctx.fillStyle = goldGradH;
 ctx.fillRect(0, ch / 2 - ribbonW / 2, cw, ribbonW);
 // Sello central navideño
-const badgeR = Math.min(cw, ch) * 0.23;
-ctx.save();
-ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
-ctx.shadowBlur = 16;
-ctx.beginPath();
-ctx.arc(cw / 2, ch / 2, badgeR, 0, Math.PI * 2);
-ctx.fillStyle = '#121926';
-ctx.fill();
-ctx.restore();
-ctx.lineWidth = 2.5;
-ctx.strokeStyle = '#f3dca2';
-ctx.beginPath();
-ctx.arc(cw / 2, ch / 2, badgeR - 5, 0, Math.PI * 2);
-ctx.stroke();
-// Texto en la etiqueta
-ctx.fillStyle = '#f3dca2';
-ctx.textAlign = 'center';
-ctx.textBaseline = 'middle';
-ctx.font = 'bold ' + Math.max(13, r * 0.23) + 'px "Cinzel", serif';
-ctx.fillText('RASCA AQUÍ', cw/2, ch/2 - r * 0.14);
-ctx.font = Math.max(11, r * 0.17) + 'px "Plus Jakarta Sans", sans-serif';
-ctx.fillStyle = 'rgba(243, 220, 162, 0.85)';
-ctx.fillText('para abrir tu regalo', cw/2, ch/2 + r * 0.2);
-// Activar modo borrado al deslizar
-ctx.globalCompositeOperation = 'destination-out';
+            const r = Math.min(cw, ch) * 0.23;
+            ctx.save();
+            ctx.shadowColor = 'rgba(0,0,0,0.55)';
+            ctx.shadowBlur = 16;
+            ctx.beginPath();
+            ctx.arc(cw / 2, ch / 2, r, 0, Math.PI * 2);
+            ctx.fillStyle = '#121926';
+            ctx.fill();
+            ctx.restore();
+
+            ctx.lineWidth = 2.5;
+            ctx.strokeStyle = '#f3dca2';
+            ctx.beginPath();
+            ctx.arc(cw / 2, ch / 2, r - 5, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.fillStyle = '#f3dca2';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.font = 'bold ' + Math.max(13, r * 0.23) + 'px "Cinzel", serif';
+            ctx.fillText('RASCA AQUÍ', cw / 2, ch / 2 - r * 0.14);
+            ctx.font = Math.max(11, r * 0.17) + 'px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText('para abrir tu regalo', cw / 2, ch / 2 + r * 0.2);
+
+            ctx.globalCompositeOperation = 'destination-out';
 }
 if (img.complete && img.naturalWidth > 0) {
 drawGiftWrap();
